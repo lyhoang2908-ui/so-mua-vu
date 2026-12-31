@@ -1,0 +1,16 @@
+# Công cụ biên dịch cục bộ & khóa ký
+.android_tools/
+android_app/build_out/
+*.jks
+*.keystore
+*.idsig
+
+# Tệp thực thi & bộ cài cục bộ
+*.apk
+*.exe
+
+# Dữ liệu cá nhân & phương tiện tham khảo cục bộ
+SoCanLua_DuLieu_DongBo.json
+Excel_Xuat/
+*.mp4
+Screenshot_*.jpg

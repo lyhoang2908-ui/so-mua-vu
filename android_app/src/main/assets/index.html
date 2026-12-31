@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1580D8" />
+    <title>Sổ Cân Lúa 2.0 - Samsung Galaxy S24 FE</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="appRoot"></div>
+
+    <!-- Modal Bàn Phím Nhập Dữ Liệu Nhanh -->
+    <div id="keypadModal" class="modal-overlay" onclick="App.closeKeypad()"></div>
+
+    <!-- Modal Hộp Thoại Chỉnh Sửa -->
+    <div id="dialogModal" class="modal-overlay ModalCenter" onclick="App.closeDialog()"></div>
+
+    <!-- Thông báo nhanh (Toast) -->
+    <div id="toastBanner" class="toast-banner"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script src="video_features.js"></script>
+    <script src="season_manager.js"></script>
+</body>
+</html>

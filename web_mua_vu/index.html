@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#15803D" />
+  <title>Sổ Mùa Vụ Đơn Giản — Quản Lý Chi Phí, Lịch & Kỹ Thuật Canh Tác</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- THANH ĐẦU TRANG -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <div class="brand-icon">🌾</div>
+        <div>
+          <div class="brand-title">Sổ Mùa Vụ Đơn Giản</div>
+          <div class="brand-sub">Ghi chi phí nhanh • Lịch canh tác tự động • Tính giống, phân, thuốc</div>
+        </div>
+      </div>
+
+      <div class="season-bar">
+        <select id="seasonSelect" class="season-select" onchange="MuaVuApp.switchSeason(this.value)"></select>
+        <button class="hdr-btn" onclick="MuaVuApp.openSeasonModal(false)" title="Sửa thông tin vụ này">✏️ Sửa vụ</button>
+        <button class="hdr-btn" onclick="MuaVuApp.openSeasonModal(true)">➕ Vụ mới</button>
+        <button class="hdr-btn excel" onclick="MuaVuApp.exportExcelXlsx()">📊 Xuất Excel (.xlsx)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DẢI THÔNG TIN VỤ MÙA HIỆN TẠI -->
+    <section id="seasonMetaStrip" class="season-meta-strip"></section>
+
+    <!-- 4 THẺ TỔNG HỢP LỚN (TUỔI LÚA - TỔNG CHI - TỔNG THU - LỢI NHUẬN) -->
+    <section id="kpiGrid" class="kpi-grid"></section>
+
+    <!-- 3 TAB ĐIỀU HƯỚNG ĐƠN GIẢN -->
+    <nav class="main-tabs" aria-label="Chức năng chính">
+      <button id="tabBtn_expenses" class="tab-btn active" onclick="MuaVuApp.setTab('expenses')">
+        📝 Sổ Chi Phí <span id="badgeExpenseCount" class="tab-badge">0</span>
+      </button>
+      <button id="tabBtn_schedule" class="tab-btn" onclick="MuaVuApp.setTab('schedule')">
+        📅 Lịch Việc Cần Làm <span id="badgeScheduleCount" class="tab-badge">0/11</span>
+      </button>
+      <button id="tabBtn_guide" class="tab-btn" onclick="MuaVuApp.setTab('guide')">
+        🧮 Tính Giống • Phân • Thuốc
+      </button>
+    </nav>
+
+    <!-- NỘI DUNG TAB ĐANG CHỌN -->
+    <div id="tabContent"></div>
+
+    <!-- THANH CÔNG CỤ CUỐI TRANG (SAO LƯU / KHÔI PHỤC / IN) -->
+    <footer class="footer-tools no-print">
+      <div style="font-size:13px;color:#5B6B79;">
+        💾 Dữ liệu tự động lưu ngay trên trình duyệt máy này (dùng được cả khi không có mạng).
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn-secondary" onclick="window.print()">🖨️ In trang A4</button>
+        <button class="btn-secondary" onclick="MuaVuApp.exportBackupJson()">⬇️ Tải file sao lưu (.json)</button>
+        <label class="btn-secondary" style="cursor:pointer;">
+          ⬆️ Nạp dữ liệu (.json)
+          <input type="file" accept=".json,application/json" style="display:none;" onchange="MuaVuApp.importBackupJson(event)" />
+        </label>
+        <button class="btn-danger-soft" onclick="MuaVuApp.deleteCurrentSeason()">🗑️ Xóa vụ này</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- HỘP THOẠI DÙNG CHUNG (TẠO/SỬA VỤ, CẬP NHẬT THU HOẠCH, SỬA CHI PHÍ) -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) MuaVuApp.closeModal()">
+    <div id="modalBox" class="modal-box"></div>
+  </div>
+
+  <!-- THÔNG BÁO NHANH -->
+  <div id="toastEl" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

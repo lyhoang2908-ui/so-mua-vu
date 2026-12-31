@@ -1,0 +1,10 @@
+{
+  "name": "Sổ Mùa Vụ Đơn Giản",
+  "short_name": "Sổ Mùa Vụ",
+  "description": "Ứng dụng web đơn giản quản lý chi phí, lịch canh tác, giống, phân bón, thuốc BVTV và lợi nhuận mùa vụ.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F7F4",
+  "theme_color": "#15803D",
+  "lang": "vi"
+}
